@@ -199,8 +199,11 @@ int ssl_send(SSL *ssl, char const *buffer, int size, char *errbuf, size_t errbuf
 			if (errno == ECONNRESET || errno == EPIPE) return -2;
 #endif
 		}
-		snprintf(errbuf, errbuflen, "SSL_write(): %s",
-		    ERR_error_string(ERR_get_error(), NULL));
+		if (errbuf != NULL && errbuflen != 0)
+		{
+			snprintf(errbuf, errbuflen, "SSL_write(): %s",
+			    ERR_error_string(ERR_get_error(), NULL));
+		}
 		return -1;
 	}
 }
@@ -223,8 +226,11 @@ int ssl_recv(SSL *ssl, char *buffer, int size, char *errbuf, size_t errbuflen)
 		else
 		{
 			// Should not happen
-			snprintf(errbuf, errbuflen, "SSL_read(): %s",
-			    ERR_error_string(ERR_get_error(), NULL));
+			if (errbuf != NULL && errbuflen != 0)
+			{
+				snprintf(errbuf, errbuflen, "SSL_read(): %s",
+				    ERR_error_string(ERR_get_error(), NULL));
+			}
 			return -2;
 		}
 	}

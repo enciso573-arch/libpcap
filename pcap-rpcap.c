@@ -3647,6 +3647,16 @@ static void rpcap_msg_err(PCAP_SOCKET sockctrl, SSL *ssl, uint32_t plen, char *r
 {
 	char errbuf[PCAP_ERRBUF_SIZE];
 
+	if (remote_errbuf == NULL)
+	{
+		/*
+		 * The caller doesn't want the error message; just discard
+		 * the payload so the connection stays in sync.
+		 */
+		(void)rpcap_discard(sockctrl, ssl, plen, NULL);
+		return;
+	}
+
 	if (plen >= PCAP_ERRBUF_SIZE)
 	{
 		/*
